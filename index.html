@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Word Recognition Study — Practice Version</title>
+<title>Word Recognition Study</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
 
   :root {
-    --bg: #0e1117;
-    --surface: #161b27;
-    --border: #252d3d;
-    --text: #e2e8f2;
-    --muted: #6b7898;
-    --accent: #4f8ef7;
-    --accent-dim: rgba(79,142,247,0.12);
-    --green: #34d399;
-    --red: #f87171;
-    --yellow: #fbbf24;
+    --bg: #f0f4ff;
+    --surface: #ffffff;
+    --border: #c5cff5;
+    --text: #1e1b3a;
+    --muted: #7b7aa8;
+    --accent: #6c4fd8;
+    --accent-dim: rgba(108,79,216,0.10);
+    --green: #00b865;
+    --red: #f02020;
+    --yellow: #b07d10;
     --mono: 'IBM Plex Mono', monospace;
     --sans: 'IBM Plex Sans', sans-serif;
   }
@@ -40,8 +40,8 @@
     position: fixed;
     inset: 0;
     background-image:
-      linear-gradient(rgba(79,142,247,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(79,142,247,0.03) 1px, transparent 1px);
+      linear-gradient(rgba(108,79,216,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,79,216,0.04) 1px, transparent 1px);
     background-size: 40px 40px;
     pointer-events: none;
     z-index: 0;
@@ -80,7 +80,7 @@
   }
   h1 { font-size: 26px; font-weight: 500; line-height: 1.3; margin-bottom: 12px; }
   h2 { font-size: 20px; font-weight: 500; margin-bottom: 20px; }
-  p { font-size: 15px; line-height: 1.7; color: #b0bdd4; margin-bottom: 16px; }
+  p { font-size: 15px; line-height: 1.7; color: #1e1b3a; margin-bottom: 16px; }
   p:last-of-type { margin-bottom: 0; }
 
   .btn {
@@ -139,7 +139,7 @@
     overflow-y: auto;
     font-size: 13.5px;
     line-height: 1.75;
-    color: #97a8c4;
+    color: #1e1b3a;
     margin-bottom: 24px;
   }
   .consent-text::-webkit-scrollbar { width: 4px; }
@@ -168,6 +168,17 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     margin-bottom: 8px;
+  }
+  .form-group .field-desc {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: none;
+    letter-spacing: 0;
+    font-style: italic;
+    margin-bottom: 6px;
+    margin-top: -4px;
   }
   .form-group input, .form-group select {
     width: 100%;
@@ -247,7 +258,11 @@
     font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
     padding: 4px 10px; border-radius: 100px; border: 1px solid var(--border); color: var(--muted);
   }
-  .phase-badge.practice { color: var(--yellow); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.06); }
+  .phase-badge.practice {
+    color: var(--yellow); border-color: rgba(251,191,36,0.5); background: rgba(251,191,36,0.15);
+    font-size: 16px; padding: 8px 20px; font-weight: 600; letter-spacing: 0.18em;
+    box-shadow: 0 0 0 2px rgba(251,191,36,0.2);
+  }
   .phase-badge.experiment { color: var(--accent); border-color: rgba(79,142,247,0.3); background: rgba(79,142,247,0.06); }
 
   #fixation { font-family: var(--mono); font-size: 32px; color: var(--muted); }
@@ -309,6 +324,49 @@
   }
   .download-btn:hover { background: #3b7ee8; transform: translateY(-1px); }
 
+  /* Researcher instructions box */
+  .researcher-box {
+    background: rgba(251,191,36,0.06);
+    border: 1px solid rgba(251,191,36,0.35);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-top: 28px;
+  }
+  .researcher-box-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 14px;
+  }
+  .researcher-box p {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .researcher-box p:last-of-type { margin-bottom: 0; }
+  .researcher-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--surface);
+    border: 1px solid rgba(251,191,36,0.4);
+    border-radius: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--yellow);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+    margin-top: 6px;
+    margin-right: 8px;
+  }
+  .researcher-link:hover { background: rgba(251,191,36,0.08); transform: translateY(-1px); }
+
   /* Scrollable card screens */
   #screen-greeting, #screen-consent, #screen-demographics,
   #screen-instructions, #screen-debrief, #screen-break, #screen-excluded {
@@ -317,21 +375,6 @@
   #screen-greeting .card, #screen-consent .card, #screen-demographics .card,
   #screen-instructions .card, #screen-debrief .card, #screen-break .card,
   #screen-excluded .card { width: 100%; }
-
-  /* Version pill */
-  .version-pill {
-    display: inline-block;
-    background: rgba(251,191,36,0.1);
-    border: 1px solid rgba(251,191,36,0.3);
-    border-radius: 100px;
-    padding: 3px 12px;
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--yellow);
-    letter-spacing: 0.1em;
-    margin-left: 10px;
-    vertical-align: middle;
-  }
 
   /* Condition summary table in debrief */
   .cond-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
@@ -352,21 +395,21 @@
   <div class="card">
     <div class="greeting-badge">PSYC 344 · Psycholinguistics Lab</div>
     <div class="label">Study Introduction</div>
-    <h1>Word Recognition Study <span class="version-pill">Practice version</span></h1>
-    <p>Welcome! This is a short practice version of a word recognition experiment. You will see pairs of letter strings and decide as quickly and accurately as possible whether <strong style="color:var(--text)">both</strong> are real English words.</p>
-    <p>This practice session includes <strong style="color:var(--text)">3 warmup trials</strong> followed by <strong style="color:var(--text)">20 test trials</strong> (5 from each condition). The full experiment would include 120 trials.</p>
+    <h1>Word Recognition Study</h1>
+    <p>Welcome! :) This is a word recognition experiment for PSYC0344: Intro to Psycholinguistics. You will see pairs of letter strings and decide as quickly and accurately as possible whether <strong style="color:var(--text)">both</strong> are real English words.</p>
+    <p>This session includes <strong style="color:var(--text)">10 practice trials</strong> followed by <strong style="color:var(--text)">100 test trials</strong>.</p>
     <div class="meta-row">
       <div class="meta-item">
         <div class="meta-label">Duration</div>
-        <div class="meta-val">~5 min</div>
+        <div class="meta-val">~15 min</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Practice trials</div>
-        <div class="meta-val">3 (with feedback)</div>
+        <div class="meta-val">10 (with feedback)</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Test trials</div>
-        <div class="meta-val">20 (no feedback)</div>
+        <div class="meta-val">100 (no feedback)</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Response</div>
@@ -389,7 +432,7 @@
       <p><strong>Risks and benefits:</strong> There are no known risks. This study is not designed to benefit you directly, but may contribute to our understanding of language processing.</p>
       <p><strong>Confidentiality:</strong> All data are anonymous. No personally identifying information beyond basic demographics will be stored. The data file you download contains only your responses and reaction times.</p>
       <p><strong>Voluntary participation:</strong> Participation is voluntary. You may stop at any time by closing this browser tab.</p>
-      <p><strong>Contact:</strong> If you have questions, please contact the researcher listed on the following page.</p>
+      <p><strong>Contact:</strong> If you have questions, please contact the researcher administering the study.</p>
     </div>
     <div class="checkbox-row" onclick="toggleConsent()">
       <input type="checkbox" id="consent-check">
@@ -407,7 +450,7 @@
 
     <div class="form-group">
       <label for="researcher-name">Researcher name <span style="color:var(--muted);font-size:10px;text-transform:none;letter-spacing:0">(the student running this study)</span></label>
-      <input type="text" id="researcher-name" placeholder="e.g. Jane Smith">
+      <input type="text" id="researcher-name" placeholder="e.g. Patricia Kuhl">
     </div>
     <div class="form-group">
       <label for="age">Participant age</label>
@@ -425,7 +468,8 @@
       </select>
     </div>
     <div class="form-group">
-      <label for="native-lang">Native language (first language learned as a child)</label>
+      <label for="native-lang">Native / dominant language</label>
+      <span class="field-desc">The language you feel most comfortable with and use most naturally</span>
       <input type="text" id="native-lang" placeholder="e.g. English, Spanish, Mandarin…">
     </div>
     <hr>
@@ -439,7 +483,7 @@
     <div class="excluded-icon">🌐</div>
     <div class="label">Eligibility</div>
     <h2 style="margin-bottom:16px;">Thank you for your interest</h2>
-    <p>This study requires participants whose <strong style="color:var(--text)">native (first) language is English</strong>, because the stimuli are designed around English word recognition patterns.</p>
+    <p>This study requires participants whose <strong style="color:var(--text)">native or dominant language is English</strong>, because the stimuli are designed around English word recognition patterns.</p>
     <p>Your data have not been recorded. You are free to close this tab.</p>
   </div>
 </div>
@@ -473,7 +517,7 @@
       <div class="stim-label">→ Press F (both are real words)</div>
     </div>
     <p style="margin-top:16px;">Keep your left index finger on <strong style="color:var(--green)">F</strong> and right index finger on <strong style="color:var(--red)">J</strong> throughout the task.</p>
-    <p>You will first complete <strong style="color:var(--text)">3 practice trials</strong> with feedback, then <strong style="color:var(--text)">20 test trials</strong> without feedback.</p>
+    <p>You will first complete <strong style="color:var(--text)">10 practice trials</strong> with feedback, then <strong style="color:var(--text)">100 test trials</strong> without feedback.</p>
     <hr>
     <button class="btn btn-primary" onclick="startPractice()">Begin practice →</button>
   </div>
@@ -506,7 +550,7 @@
     <div style="font-size:42px;margin-bottom:20px;">☕</div>
     <div class="label">Practice Complete</div>
     <h2>Ready for the test trials?</h2>
-    <p>The 20 test trials will now begin. <strong style="color:var(--text)">No feedback</strong> will be shown — just respond as fast and accurately as you can.</p>
+    <p>The 100 test trials will now begin. <strong style="color:var(--text)">No feedback</strong> will be shown — just respond as fast and accurately as you can.</p>
     <div class="stats-row">
       <div class="stat-box">
         <div class="stat-val" id="break-acc">—</div>
@@ -528,60 +572,70 @@
       <div class="debrief-emoji">✅</div>
       <div class="label">Study Complete</div>
       <h2>Thank you for participating!</h2>
-      <p>You completed the practice version of the word recognition study. Here's a summary of your performance:</p>
+      <p>You completed PSYC 344's word recognition study. Here's a summary of your performance:</p>
     </div>
     <div class="final-stats" id="final-stats"></div>
     <table class="cond-table" id="cond-table"></table>
     <hr>
-    <p style="font-size:13px;color:var(--muted);text-align:center;">This study replicates the paired lexical decision paradigm from Meyer &amp; Schvaneveldt (1971), examining how semantic relatedness, phonological overlap, and pseudowords affect word recognition speed.</p>
+    <p style="font-size:13px;color:#1e1b3a;text-align:center;">In this study, you decided whether pairs of letter strings were both real English words. The word pairs were designed to test how the relationship between words affects how quickly we recognize them — for example, do we recognize a word faster when it appears next to a closely related word (like BREAD–BUTTER) than an unrelated one (like BREAD–SHOE)? Some pairs also included made-up non-words to see how we detect when something is <em>not</em> a real word. By comparing your speed and accuracy across these different types of pairs, researchers can learn more about how the brain stores and accesses language.</p>
     <div style="text-align:center;">
-      <a class="download-btn" id="download-link" href="#" download="ldt_practice_data.csv">⬇ Download my data (CSV)</a>
+      <a class="download-btn" id="download-link" href="#" download="ldt_data.csv">⬇ Download my data (CSV)</a>
+    </div>
+
+    <!-- Researcher instructions -->
+    <div class="researcher-box">
+      <div class="researcher-box-label">📋 For the researcher</div>
+      <p>Please fill in the data for each of your participants:</p>
+      <a class="researcher-link" href="https://docs.google.com/spreadsheets/d/13X0z1mQRJt-1kEXZ-Wyzn3zf1eZZ8EvZ7eI52I_YPcs/edit?gid=0#gid=0" target="_blank">📊 Dataset for Final Project</a>
+      <p style="margin-top:14px;">In addition, upload your CSVs here:</p>
+      <a class="researcher-link" href="https://drive.google.com/drive/folders/14SBxG7lO0gUQoZhXxpDH8PGOG9mlErOe" target="_blank">📁 Upload your CSVs here</a>
     </div>
   </div>
 </div>
 
 <script>
 // ═══════════════════════════════════════════
-// STIMULI  — 5 per condition (shuffled at runtime)
+// STIMULI — from Tilsley / Molly / Mia xlsx
+// PRIME = top word, TARGET = bottom word
 // ═══════════════════════════════════════════
 
 const ALL_STIMULI = {
-  semantic: [
-    ["DOCTOR","NURSE"],["TABLE","CHAIR"],["APPLE","MANGO"],["WATER","RIVER"],
-    ["LAUGH","CLOWN"],["GROSS","VOMIT"],["GLASS","WATER"],["BREAD","TOAST"],
-    ["PARTY","SMILE"],["TOUCH","SMELL"],["SHARK","OCEAN"],["HOUSE","COUCH"],
-    ["LAMP","BULB"],["PHONE","VIDEO"],["HAUNT","GHOST"],["VENOM","SNAKE"],
-    ["CAT","DOG"],["BED","COT"],["CUP","MUG"],["PEN","INK"]
-  ],
   cohort: [
-    ["LONG","LOCK"],["PEER","PEAK"],["LEAF","LEAN"],["BREAD","BREAK"],
-    ["CHAIR","CHAIN"],["TRAIN","TRAIL"],["WHEEL","WHEAT"],["HOUSE","HOUND"],
-    ["CROWN","CROWD"],["LIGHT","LINER"],["TOWER","TOWEL"],["BALL","BARK"],
-    ["SOUND","SOUTH"],["CUP","CUT"],["SUN","SUB"],["COAT","COAL"],
-    ["CAKE","CANE"],["FAIL","FACE"],["TIME","TILE"],["BOOK","BOOT"]
+    ["CANE","KALE"],["NAIL","NAME"],["BRAKE","BRAIN"],["BIRD","BURN"],
+    ["LICE","LIME"],["PLANE","PLATE"],["COAT","COAL"],["STEAM","STEAL"],
+    ["FACE","FAME"],["POT","POD"],["RAKE","RAIN"],["FLAKE","FLAME"],
+    ["SOCK","SALT"],["RAIL","RACE"],["BAG","BAT"],["BOWL","BONE"],
+    ["LOCK","LOFT"],["PET","PEN"],["PEEL","PEAK"],["STORM","STORE"]
+  ],
+  semantic: [
+    ["TREE","LEAF"],["TWIG","NEST"],["TEA","MUG"],["SHOE","FEET"],
+    ["SAUCE","PASTA"],["FARM","CORN"],["BEACH","OCEAN"],["TEETH","MOUTH"],
+    ["SKY","AIR"],["ROPE","KNOT"],["CLASS","PAPER"],["RIVER","WATER"],
+    ["HAND","RING"],["MAT","RUG"],["CAKE","FORK"],["COLD","SNOW"],
+    ["PHOTO","IMAGE"],["DOCK","BOAT"],["BALL","HOOP"],["ARM","LEG"]
   ],
   control: [
-    ["FISH","HOOP"],["FRUIT","CLOUD"],["FOOT","BEAK"],["JUICE","BIRTH"],
-    ["TOWER","FRUIT"],["TRAIN","DRESS"],["EARTH","BLOOD"],["FLOOR","MUSIC"],
-    ["RAT","DYE"],["FOG","PIE"],["PLANT","KNIFE"],["STONE","SHIRT"],
-    ["SOUND","DRINK"],["BEACH","METAL"],["ROUTE","LUNCH"],["YOUTH","FAITH"],
-    ["PAPER","HORSE"],["DRESS","BLOCK"],["PILOT","PRIZE"],["DREAM","ENEMY"]
+    ["NURSE","BREAD"],["ACORN","HORSE"],["BOOT","LAMP"],["CANDY","GUARD"],
+    ["PHONE","SHELF"],["GIFT","DOOR"],["STICK","GROUP"],["COUCH","APPLE"],
+    ["VINE","WART"],["CASE","PIPE"],["FAN","PIT"],["GATE","TILE"],
+    ["CHALK","MATCH"],["JAM","FLY"],["CAT","SKI"],["COIN","DIRT"],
+    ["FLOOR","STOVE"],["HAT","PIE"],["HAIR","FIRE"],["BOOK","HILL"]
   ],
   pseudoword: [
-    ["THIRB","ALARM"],["CHURL","POINT"],["PARL","KITE"],["BROG","JOIN"],
-    ["GIRT","TEAM"],["GURT","EYE"],["YOCKUR","BANANA"],["PLANT","ROVEN"],
-    ["LORCK","PLATE"],["GROP","HORN"],["BRUD","FACE"],["HURBI","KNIFE"],
-    ["MUNT","NONE"],["GRAL","RING"],["CUST","DOOR"],["LEP","BAT"],
-    ["DONEL","MAYOR"],["FUREL","HUMAN"],["YORKY","BRIDE"],["CLOUD","BUKLE"],
-    ["STORM","MINET"],["GRASS","LOTAR"],["BENCH","BIGUR"],["SHELL","LIMEN"],
-    ["CORAL","SORTE"],["PEARL","INGUI"],["BLADE","KILTA"],["TORCH","PORTI"],
-    ["FENCE","GRIER"],["THRONE","PREAR"],["AXE","CEL"],["FLASK","HULTA"],
-    ["CIDER","DREAS"],["SHORE","BIRPA"],["CREEK","KETTI"],["BERRY","QUITR"],
-    ["LOAF","JOEN"],["MOSS","LIRK"],["ROPE","GUWO"],["CABLE","WERTO"]
+    ["PLANT","SPLIK"],["BROCK","GLASS"],["FUST","SEED"],["DISH","CALT"],
+    ["PHICK","CLOCK"],["FLAG","MEST"],["RELT","VASE"],["HOOK","BAFT"],
+    ["BOVER","GOOSE"],["TWIN","DANT"],["SECK","HOUR"],["CODE","GERT"],
+    ["SARF","CARD"],["COOD","WALL"],["VEST","TARM"],["KEMP","MINT"],
+    ["GOAT","BIST"],["FORIO","LEMON"],["SHELL","MIVER"],["PLURT","DRAIN"],
+    ["SOAP","BLOF"],["TUNK","SAND"],["WHEEL","VOMPA"],["YOFA","TRAY"],
+    ["TOWN","BELP"],["ALIP","MALL"],["BRUSH","SEVIT"],["FOP","HEN"],
+    ["YEZZ","SHED"],["VOP","DAY"],["CHY","BOY"],["JEP","COW"],
+    ["TAST","FROG"],["ZIGHT","TRUCK"],["WUP","RIP"],["RUK","FOX"],
+    ["TEP","CAN"],["DAZO","SAIL"],["DUZ","TOE"],["CUG","PIN"]
   ]
 };
 
-// Determine pseudoword strings
+// Build pseudoword set for correct-response logic
 const ALL_WORD_STRINGS = new Set([
   ...ALL_STIMULI.semantic.flat(),
   ...ALL_STIMULI.cohort.flat(),
@@ -605,26 +659,30 @@ function shuffle(arr) {
   return a;
 }
 
-// Pick N random items from array (without replacement)
-function sample(arr, n) { return shuffle(arr).slice(0, n); }
-
-// Build 20 test trials: 5 per condition, interleaved randomly
+// Build 100 test trials: all stimuli from all conditions, shuffled
 function buildTestTrials() {
   const trials = [];
   for (const [cond, pairs] of Object.entries(ALL_STIMULI)) {
-    sample(pairs, 5).forEach(([top, bottom]) => {
+    pairs.forEach(([top, bottom]) => {
       trials.push({ top, bottom, condition: cond, correct: correctFor(top, bottom) });
     });
   }
   return shuffle(trials);
 }
 
-// 3 practice trials: 2 word-word + 1 pseudoword
+// 10 practice trials: mix of word-word and pseudoword pairs
 function buildPracticeTrials() {
   return shuffle([
-    { top: 'KING',  bottom: 'QUEEN', condition: 'practice_word',   correct: 'yes' },
-    { top: 'MOON',  bottom: 'STAR',  condition: 'practice_word',   correct: 'yes' },
-    { top: 'FLORG', bottom: 'CAPE',  condition: 'practice_pseudo', correct: 'no'  },
+    { top: 'KING',  bottom: 'QUEEN',  condition: 'practice_word',   correct: 'yes' },
+    { top: 'MOON',  bottom: 'STAR',   condition: 'practice_word',   correct: 'yes' },
+    { top: 'DRUM',  bottom: 'BEAT',   condition: 'practice_word',   correct: 'yes' },
+    { top: 'SAND',  bottom: 'BEACH',  condition: 'practice_word',   correct: 'yes' },
+    { top: 'CLOCK', bottom: 'TIME',   condition: 'practice_word',   correct: 'yes' },
+    { top: 'TABLE', bottom: 'CHAIR',  condition: 'practice_word',   correct: 'yes' },
+    { top: 'FLORG', bottom: 'CAPE',   condition: 'practice_pseudo', correct: 'no'  },
+    { top: 'BRINT', bottom: 'GLASS',  condition: 'practice_pseudo', correct: 'no'  },
+    { top: 'HAND',  bottom: 'SPRUL',  condition: 'practice_pseudo', correct: 'no'  },
+    { top: 'TWACK', bottom: 'JORVE',  condition: 'practice_pseudo', correct: 'no'  },
   ]);
 }
 
@@ -676,7 +734,8 @@ function submitDemographics() {
   S.age = age;
   S.gender = gender;
   S.nativeLang = lang;
-  if (!lang.toLowerCase().includes('english') && lang.toLowerCase() !== 'en') {
+  const langLower = lang.toLowerCase();
+  if (!langLower.includes('english') && langLower !== 'en') {
     go('excluded');
   } else {
     go('instructions');
@@ -735,7 +794,6 @@ function runTrial() {
   if (S.currentIdx >= trials.length) { endPhase(); return; }
   updateTrialUI();
 
-  // Reset display
   S.awaitingResponse = false;
   const stimDiv = document.getElementById('stimulus-display');
   stimDiv.classList.remove('visible');
@@ -745,12 +803,10 @@ function runTrial() {
   document.getElementById('ready-signal').textContent = '';
   hideFeedback();
 
-  // READY → 500ms
   document.getElementById('ready-signal').textContent = 'READY';
   setTimeout(() => {
     document.getElementById('ready-signal').textContent = '';
     document.getElementById('fixation').style.display = 'block';
-    // Fixation → 1000ms
     setTimeout(() => {
       document.getElementById('fixation').style.display = 'none';
       const trial = trials[S.currentIdx];
@@ -839,7 +895,6 @@ function showDebrief() {
     <div class="fstat"><div class="fstat-val">${res.length}</div><div class="fstat-lbl">Test trials</div></div>
   `;
 
-  // Per-condition breakdown
   const condLabels = { semantic:'Semantic', cohort:'Cohort', control:'Control', pseudoword:'Pseudoword' };
   let tableHtml = `<thead><tr>
     <th>Condition</th><th>Trials</th><th>Accuracy</th><th>Mean RT (ms)</th>
@@ -869,19 +924,18 @@ function showDebrief() {
   const blob = new Blob([rows.join('\n')], { type: 'text/csv' });
   const link = document.getElementById('download-link');
   link.href = URL.createObjectURL(blob);
-  link.download = `ldt_practice_${S.participantId}.csv`;
+  link.download = `ldt_${S.participantId}.csv`;
 
   go('debrief');
 }
 
 // ═══════════════════════════════════════════
-// KEYBOARD
+// KEYBOARD HANDLER
 // ═══════════════════════════════════════════
-
-document.addEventListener('keydown', e => {
-  if (e.repeat) return;
-  const k = e.key.toLowerCase();
-  if ((k === 'f' || k === 'j') && S.awaitingResponse) handleResponse(k);
+document.addEventListener('keydown', function(e) {
+  const key = e.key.toLowerCase();
+  if (key === 'f') handleResponse('f');
+  if (key === 'j') handleResponse('j');
 });
 </script>
 </body>
